@@ -62,7 +62,7 @@ public final class Run: JSONRepresentable<RunRecord> {
   ) throws {
     self.columnKind = record.columnKind
     self.baselineGuid = record.baselineGuid
-    
+
     let artifactMap = ArtifactLoadMap(sink: sink)
     let artifactDefaults = try RunContext(from: record, sink: sink)
     let artifacts = try (record.artifacts ?? []).enumerated().map {
